@@ -1,7 +1,7 @@
 {
   "name": "Maiden Voyage Festival 2026",
   "short_name": "Maiden Voyage",
-  "description": "Live stage-by-stage lineup for Maiden Voyage Festival 2026 at Burgess Park, London — works fully offline.",
+  "description": "your Maiden Voyage schedule, personal plan and site map. works offline.",
   "start_url": "./index.html",
   "scope": "./",
   "id": "maiden-voyage-2026",

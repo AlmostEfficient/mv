@@ -1,11 +1,11 @@
 ---
 title: Maiden Voyage Festival 2026 schedule
-description: A live festival timetable, personal itinerary, and site map for Maiden Voyage Festival 2026.
+description: your Maiden Voyage schedule, personal plan and site map. works offline.
 ---
 
 # Maiden Voyage Festival 2026
 
-A mobile-friendly schedule and personal plan for Maiden Voyage Festival on Saturday 8 August 2026 at Burgess Park, London. The app works offline after its first load.
+Your schedule and personal plan for Maiden Voyage Festival on Saturday 8 August 2026 at Burgess Park, London. Open it once, then it works offline.
 
 ## Personal plan
 
@@ -17,6 +17,6 @@ A mobile-friendly schedule and personal plan for Maiden Voyage Festival on Satur
 - 19:00–20:00 · HAAi · HOWL · recommended tail end
 - 20:00–22:30 · Helena Hauff · UNFOLD · locked
 
-UNFOLD times are fan predictions and have not been confirmed on the official festival poster.
+Treat the UNFOLD times as our best guess until they appear on the official festival poster.
 
-Open [mv.raza.lol](https://mv.raza.lol/) for the live stage view, complete schedule, personal plan, and festival map.
+Open [mv.raza.lol](https://mv.raza.lol/) for what's on now, the full schedule, your plan and the festival map.

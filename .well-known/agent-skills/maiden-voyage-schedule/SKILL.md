@@ -1,11 +1,11 @@
 ---
 name: maiden-voyage-schedule
-description: Find sets and explain the personal itinerary for Maiden Voyage Festival 2026.
+description: Find a set or follow the personal plan for Maiden Voyage Festival 2026.
 ---
 
 # Use the Maiden Voyage schedule
 
-Use this skill to answer questions about the Maiden Voyage Festival 2026 timetable and the built-in personal plan.
+Use this skill to find a set or follow the personal Maiden Voyage Festival 2026 plan.
 
 1. Fetch `https://mv.raza.lol/` with `Accept: text/markdown` for the plan and timing caveat.
 2. In a browser with WebMCP support, call `search_festival_schedule` to find an artist or stage.
@@ -13,4 +13,4 @@ Use this skill to answer questions about the Maiden Voyage Festival 2026 timetab
 4. Keep locked, recommended, and optional choices distinct.
 5. Always say that UNFOLD times are fan predictions when a result includes an UNFOLD set.
 
-The site is a personal planning aid. Do not describe predicted timings as official festival information.
+The site is a personal plan. Describe predicted timings as our best guess and use the official poster for confirmed times.

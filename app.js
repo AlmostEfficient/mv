@@ -618,7 +618,7 @@ const agentTools = [
         date: EVENT_DATE,
         location: "Burgess Park, London",
         sets,
-        warning: sets.some((set) => set.predicted) ? "UNFOLD times are fan predictions, not officially confirmed." : null,
+        warning: sets.some((set) => set.predicted) ? "Treat UNFOLD times as our best guess until they appear on the official festival poster." : null,
       };
     },
     annotations: { readOnlyHint: true, untrustedContentHint: false },
@@ -640,7 +640,7 @@ const agentTools = [
         note: item.note,
       })),
       skippedBecauseOfClashes: SKIPPED_CLASHES,
-      warning: "UNFOLD times are fan predictions, not officially confirmed.",
+      warning: "Treat UNFOLD times as our best guess until they appear on the official festival poster.",
     }),
     annotations: { readOnlyHint: true, untrustedContentHint: false },
   },
