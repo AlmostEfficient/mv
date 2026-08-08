@@ -1,4 +1,4 @@
-const CACHE = "mv2026-v4";
+const CACHE = "mv2026-v5";
 
 const ASSETS = [
   "./",
@@ -9,7 +9,6 @@ const ASSETS = [
   "manifest.webmanifest",
   "robots.txt",
   "sitemap.xml",
-  "assets/site-map.jpg",
   "icons/icon-192.png",
   "icons/icon-512.png",
   "icons/icon-maskable-512.png",

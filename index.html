@@ -59,14 +59,11 @@
 
 <main id="view-map" class="view" data-view="map" hidden>
   <div class="map-wrap" id="mapWrap">
-    <img id="mapImg" src="assets/site-map.jpg" alt="Maiden Voyage 2026 site map — stage layout, toilets, bars, food, water, medical, entrance and box office" draggable="false" />
-    <div class="map-controls">
-      <button id="mapZoomIn" class="map-ctrl-btn" aria-label="Zoom in">+</button>
-      <button id="mapZoomOut" class="map-ctrl-btn" aria-label="Zoom out">−</button>
-      <button id="mapReset" class="map-ctrl-btn map-ctrl-reset" aria-label="Reset view">Reset</button>
-    </div>
+    <a class="map-link" href="assets/site-map.jpg" target="_blank" rel="noopener">
+      <img id="mapImg" data-src="assets/site-map.jpg" alt="Maiden Voyage 2026 site map — stage layout, toilets, bars, food, water, medical, entrance and box office" />
+    </a>
   </div>
-  <p class="map-hint">Pinch or double-tap to zoom · drag to pan</p>
+  <p class="map-hint">Tap the map to open it full size</p>
   <p class="water-note">pls drink more water.</p>
 </main>
 

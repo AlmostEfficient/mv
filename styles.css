@@ -539,21 +539,19 @@ button:active {
 
 .map-wrap {
   flex: 1;
-  overflow: hidden;
-  position: relative;
-  touch-action: none;
+  overflow-y: auto;
   background: #0b0b0d;
 }
 
+.map-link {
+  display: block;
+  line-height: 0;
+}
+
 #mapImg {
-  position: absolute;
-  top: 0;
-  left: 0;
+  display: block;
   width: 100%;
-  transform-origin: 0 0;
-  will-change: transform;
-  user-select: none;
-  -webkit-user-drag: none;
+  height: auto;
 }
 
 .map-hint {
@@ -573,48 +571,6 @@ button:active {
   margin: 20px 0 0;
   padding: 0 20px 10px;
   background: var(--bg);
-}
-
-.map-controls {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  z-index: 5;
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  padding: 4px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 999px;
-  background: rgba(17, 17, 20, 0.82);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.32);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-}
-
-.map-ctrl-btn {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 0;
-  background: transparent;
-  color: var(--text);
-  font-size: 22px;
-  font-weight: 650;
-  line-height: 1;
-}
-
-.map-ctrl-btn:hover { background: rgba(255, 255, 255, 0.08); }
-
-.map-ctrl-reset {
-  width: auto;
-  height: 40px;
-  border-radius: 999px;
-  padding: 0 11px;
-  color: var(--text-dim);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.01em;
 }
 
 /* ---------- Tabbar ---------- */

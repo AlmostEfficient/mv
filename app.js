@@ -469,6 +469,7 @@ function switchTab(tab) {
   if (tab === "now") renderNow(true);
   if (tab === "schedule") renderSchedule(true, true);
   if (tab === "lineup") renderLineup(true);
+  if (tab === "map") loadMapImage();
 }
 
 document.getElementById("tabbar").addEventListener("click", (e) => {
@@ -489,94 +490,9 @@ document.getElementById("searchInput").addEventListener("input", (e) => {
   renderLineup(false);
 });
 
-/* ---------------------------------------------------------
-   Map pinch-zoom / pan
---------------------------------------------------------- */
-
-function initMapZoom() {
-  const wrap = document.getElementById("mapWrap");
+function loadMapImage() {
   const img = document.getElementById("mapImg");
-  let scale = 1, tx = 0, ty = 0;
-  let startDist = 0, startScale = 1;
-  let startTx = 0, startTy = 0, startX = 0, startY = 0;
-  let lastTap = 0;
-
-  function apply() {
-    img.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
-  }
-
-  function clamp() {
-    const rect = wrap.getBoundingClientRect();
-    const w = rect.width * scale;
-    const h = img.offsetHeight * (rect.width / img.naturalWidth || 1) * scale;
-    const minTx = Math.min(0, rect.width - w);
-    const minTy = Math.min(0, rect.height - h);
-    tx = Math.max(minTx, Math.min(0, tx));
-    ty = Math.max(minTy, Math.min(0, ty));
-  }
-
-  function dist(t) {
-    const dx = t[0].clientX - t[1].clientX;
-    const dy = t[0].clientY - t[1].clientY;
-    return Math.hypot(dx, dy);
-  }
-
-  function zoomStep(factor) {
-    const rect = wrap.getBoundingClientRect();
-    const cx = rect.width / 2;
-    const cy = rect.height / 2;
-    const imgX = (cx - tx) / scale;
-    const imgY = (cy - ty) / scale;
-    scale = Math.min(4, Math.max(1, scale * factor));
-    tx = cx - imgX * scale;
-    ty = cy - imgY * scale;
-    clamp();
-    apply();
-  }
-
-  wrap.addEventListener("touchstart", (e) => {
-    if (e.touches.length === 2) {
-      startDist = dist(e.touches);
-      startScale = scale;
-    } else if (e.touches.length === 1) {
-      startX = e.touches[0].clientX;
-      startY = e.touches[0].clientY;
-      startTx = tx;
-      startTy = ty;
-
-      const now = Date.now();
-      if (now - lastTap < 280) {
-        scale = scale > 1 ? 1 : 2.5;
-        if (scale === 1) { tx = 0; ty = 0; }
-        clamp();
-        apply();
-      }
-      lastTap = now;
-    }
-  }, { passive: true });
-
-  wrap.addEventListener("touchmove", (e) => {
-    if (e.touches.length === 2) {
-      e.preventDefault();
-      const d = dist(e.touches);
-      scale = Math.min(4, Math.max(1, startScale * (d / startDist)));
-      clamp();
-      apply();
-    } else if (e.touches.length === 1 && scale > 1) {
-      e.preventDefault();
-      tx = startTx + (e.touches[0].clientX - startX);
-      ty = startTy + (e.touches[0].clientY - startY);
-      clamp();
-      apply();
-    }
-  }, { passive: false });
-
-  document.getElementById("mapZoomIn").addEventListener("click", () => zoomStep(1.4));
-  document.getElementById("mapZoomOut").addEventListener("click", () => zoomStep(1 / 1.4));
-  document.getElementById("mapReset").addEventListener("click", () => {
-    scale = 1; tx = 0; ty = 0;
-    apply();
-  });
+  if (!img.hasAttribute("src")) img.src = img.dataset.src;
 }
 
 /* ---------------------------------------------------------
@@ -598,7 +514,6 @@ function init() {
   renderNow(true);
   renderSchedule(false, false);
   renderLineup(false);
-  initMapZoom();
 
   setInterval(() => {
     tickClock();
