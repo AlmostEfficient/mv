@@ -1,4 +1,4 @@
-const CACHE = "mv2026-v3";
+const CACHE = "mv2026-v4";
 
 const ASSETS = [
   "./",
@@ -7,12 +7,8 @@ const ASSETS = [
   "app.js",
   "data.js",
   "manifest.webmanifest",
-  "index.md",
-  "llms.txt",
   "robots.txt",
   "sitemap.xml",
-  ".well-known/agent-skills/index.json",
-  ".well-known/agent-skills/maiden-voyage-schedule/SKILL.md",
   "assets/site-map.jpg",
   "icons/icon-192.png",
   "icons/icon-512.png",

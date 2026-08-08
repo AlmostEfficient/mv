@@ -580,84 +580,6 @@ function initMapZoom() {
 }
 
 /* ---------------------------------------------------------
-   Agent tools
---------------------------------------------------------- */
-
-function publicSet(entry) {
-  return {
-    artist: entry.artist,
-    stage: entry.stageLabel,
-    stageHost: entry.stageName,
-    start: entry.start,
-    end: entry.end,
-    predicted: entry.predicted,
-  };
-}
-
-const agentTools = [
-  {
-    name: "search_festival_schedule",
-    title: "Search the Maiden Voyage schedule",
-    description: "Find artists and sets in the public Maiden Voyage Festival 2026 schedule.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        query: { type: "string", description: "Artist or stage name to search for." },
-      },
-      required: ["query"],
-      additionalProperties: false,
-    },
-    execute: async (input) => {
-      const query = typeof input.query === "string" ? input.query.trim().toLowerCase() : "";
-      if (!query) return { sets: [], message: "Add an artist or stage name." };
-      const sets = allTimedEntries()
-        .filter((entry) => `${entry.artist} ${entry.stageLabel} ${entry.stageName}`.toLowerCase().includes(query))
-        .map(publicSet);
-      return {
-        festival: "Maiden Voyage Festival 2026",
-        date: EVENT_DATE,
-        location: "Burgess Park, London",
-        sets,
-        warning: sets.some((set) => set.predicted) ? "Treat UNFOLD times as our best guess until they appear on the official festival poster." : null,
-      };
-    },
-    annotations: { readOnlyHint: true, untrustedContentHint: false },
-  },
-  {
-    name: "get_personal_festival_plan",
-    title: "Get the personal Maiden Voyage plan",
-    description: "Return the built-in personal itinerary, priorities, timings, and clash decisions for Maiden Voyage Festival 2026.",
-    inputSchema: { type: "object", properties: {}, additionalProperties: false },
-    execute: async () => ({
-      festival: "Maiden Voyage Festival 2026",
-      date: EVENT_DATE,
-      location: "Burgess Park, London",
-      schedule: PERSONAL_PLAN.map((item) => ({
-        time: `${item.start}-${item.end}`,
-        stage: STAGES.find((stage) => stage.id === item.stageId)?.label,
-        artist: item.artist,
-        priority: item.priority,
-        note: item.note,
-      })),
-      skippedBecauseOfClashes: SKIPPED_CLASHES,
-      warning: "Treat UNFOLD times as our best guess until they appear on the official festival poster.",
-    }),
-    annotations: { readOnlyHint: true, untrustedContentHint: false },
-  },
-];
-
-function registerAgentTools() {
-  const contexts = [document.modelContext, navigator.modelContext].filter(Boolean);
-  contexts.forEach((context) => {
-    if (typeof context.registerTool === "function") {
-      agentTools.forEach((tool) => void context.registerTool(tool).catch(() => {}));
-    } else if (typeof context.provideContext === "function") {
-      context.provideContext({ tools: agentTools });
-    }
-  });
-}
-
-/* ---------------------------------------------------------
    Clock + render loop
 --------------------------------------------------------- */
 
@@ -677,7 +599,6 @@ function init() {
   renderSchedule(false, false);
   renderLineup(false);
   initMapZoom();
-  registerAgentTools();
 
   setInterval(() => {
     tickClock();
