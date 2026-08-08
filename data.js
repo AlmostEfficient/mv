@@ -11,7 +11,7 @@ const PERSONAL_PLAN = [
   { stageId: "howl", artist: "D.Tiffany", start: "17:00", end: "17:30", priority: "if-time", note: "Optional tail end · tight walk to Plant Room after" },
   { stageId: "plant", artist: "DJ Gigola", start: "17:30", end: "19:00", priority: "must", note: "Locked" },
   { stageId: "howl", artist: "HAAi", start: "19:00", end: "20:00", priority: "want", note: "Recommended tail end · sets up the walk to UNFOLD" },
-  { stageId: "unfold", artist: "Helena Hauff", start: "20:00", end: "22:30", priority: "must", note: "Locked · UNFOLD time is an unconfirmed prediction" },
+  { stageId: "unfold", artist: "Helena Hauff", start: "20:00", end: "22:00", priority: "must", note: "Locked · UNFOLD time is an unconfirmed prediction" },
 ];
 
 const SKIPPED_CLASHES = [
@@ -83,7 +83,7 @@ const STAGES = [
       { artist: "James Newmarch", tag: null, start: "14:00", end: "16:00", predicted: true },
       { artist: "Voicedrone", tag: null, start: "16:00", end: "18:00", predicted: true },
       { artist: "LSDXOXO", tag: null, start: "18:00", end: "20:00", predicted: true },
-      { artist: "Helena Hauff", tag: null, start: "20:00", end: "22:30", predicted: true },
+      { artist: "Helena Hauff", tag: null, start: "20:00", end: "22:00", predicted: true },
     ],
     note: "The festival hasn't announced UNFOLD's running order. Times above are a fan guess, not official — treat them as a rough steer, not a promise.",
   },
