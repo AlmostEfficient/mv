@@ -503,6 +503,21 @@ function tickClock() {
   document.getElementById("clock").textContent = fmtClock(new Date());
 }
 
+const HEADER_VISIBLE_MS = 10000;
+const headerExpiresAt = Date.now() + HEADER_VISIBLE_MS;
+let headerTimer;
+
+function updateHeaderVisibility() {
+  const header = document.getElementById("topbar");
+  const remaining = headerExpiresAt - Date.now();
+  const dismissed = remaining <= 0;
+  header.classList.toggle("is-dismissed", dismissed);
+  clearTimeout(headerTimer);
+  if (!dismissed && document.visibilityState === "visible") {
+    headerTimer = setTimeout(updateHeaderVisibility, remaining);
+  }
+}
+
 function renderVisible() {
   renderNow(false);
   if (!document.getElementById("view-schedule").hidden) renderSchedule(false, false);
@@ -511,6 +526,7 @@ function renderVisible() {
 
 function init() {
   tickClock();
+  updateHeaderVisibility();
   renderNow(true);
   renderSchedule(false, false);
   renderLineup(false);
@@ -526,5 +542,9 @@ function init() {
     });
   }
 }
+
+document.addEventListener("visibilitychange", updateHeaderVisibility);
+window.addEventListener("pageshow", updateHeaderVisibility);
+window.addEventListener("focus", updateHeaderVisibility);
 
 init();

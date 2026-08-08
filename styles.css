@@ -82,6 +82,17 @@ button:active {
   padding: calc(var(--safe-top) + 14px) 18px 12px;
   background: linear-gradient(100deg, #f9addf 0%, #e3f26e 55%, #cdb8f4 100%);
   color: #17130f;
+  max-height: calc(var(--safe-top) + 72px);
+  overflow: hidden;
+  transition: max-height 0.28s ease, padding 0.28s ease, opacity 0.2s ease;
+}
+
+.topbar.is-dismissed {
+  min-height: var(--safe-top);
+  max-height: var(--safe-top);
+  padding: var(--safe-top) 0 0;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .topbar-brand {
@@ -625,4 +636,8 @@ button:active {
 @media (min-width: 560px) {
   body { max-width: 480px; margin: 0 auto; }
   .tabbar { max-width: 480px; margin: 0 auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topbar { transition: none; }
 }
