@@ -1,6 +1,6 @@
 ---
 title: Maiden Voyage Festival 2026 schedule
-description: your Maiden Voyage schedule, personal plan and site map. works offline.
+description: schedule for shakin booty and gretting fruity at maiden voyage 2026.
 ---
 
 # Maiden Voyage Festival 2026

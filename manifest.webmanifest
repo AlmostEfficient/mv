@@ -1,7 +1,7 @@
 {
   "name": "Maiden Voyage Festival 2026",
   "short_name": "Maiden Voyage",
-  "description": "your Maiden Voyage schedule, personal plan and site map. works offline.",
+  "description": "schedule for shakin booty and gretting fruity at maiden voyage 2026.",
   "start_url": "./index.html",
   "scope": "./",
   "id": "maiden-voyage-2026",
