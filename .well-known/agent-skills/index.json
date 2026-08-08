@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "maiden-voyage-schedule",
+      "type": "skill-md",
+      "description": "Find sets and explain the personal itinerary for Maiden Voyage Festival 2026.",
+      "url": "/.well-known/agent-skills/maiden-voyage-schedule/SKILL.md",
+      "digest": "sha256:ecd4138c7955f36142a78a7c7b5038aeb08409d88e8e68c331a6b99a53a7d0ab"
+    }
+  ]
+}

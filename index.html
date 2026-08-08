@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+<title>Maiden Voyage 2026</title>
+<meta name="description" content="Live stage-by-stage lineup for Maiden Voyage Festival 2026 — works offline." />
+<link rel="canonical" href="https://mv.raza.lol/" />
+<link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+<link rel="alternate" type="text/markdown" href="/index.md" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://mv.raza.lol/" />
+<meta property="og:title" content="Maiden Voyage 2026" />
+<meta property="og:description" content="Live stage-by-stage lineup and personal plan for Maiden Voyage Festival 2026." />
+<meta name="twitter:card" content="summary" />
+
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#0b0b0d" />
+<link rel="icon" href="icons/favicon.png" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Maiden Voyage" />
+<meta name="mobile-web-app-capable" content="yes" />
+
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-brand">
+    <span class="wordmark">Maiden Voyage</span>
+    <span class="subdate">Sat 08 Aug · Burgess Park</span>
+  </div>
+  <div class="clock" id="clock">--:--</div>
+</header>
+
+<main id="view-now" class="view" data-view="now">
+  <div id="nowStatusBanner"></div>
+  <div id="nowCards" class="card-stack"></div>
+</main>
+
+<main id="view-schedule" class="view" data-view="schedule" hidden>
+  <div class="stage-filter" id="stageFilter"></div>
+  <div id="scheduleList" class="schedule-list"></div>
+</main>
+
+<main id="view-lineup" class="view" data-view="lineup" hidden>
+  <div class="search-wrap">
+    <input id="searchInput" type="search" placeholder="Search an artist…" autocomplete="off" />
+  </div>
+  <div class="lineup-toggle">
+    <button class="toggle-btn" data-lineup-mode="all">All artists</button>
+    <button class="toggle-btn is-active" data-lineup-mode="starred">My plan ★</button>
+  </div>
+  <div id="clashWarning" class="clash-warning" hidden></div>
+  <div id="lineupList" class="lineup-list"></div>
+  <div id="skippedClashes" class="skipped-clashes"></div>
+</main>
+
+<main id="view-map" class="view" data-view="map" hidden>
+  <div class="map-wrap" id="mapWrap">
+    <img id="mapImg" src="assets/site-map.jpg" alt="Maiden Voyage 2026 site map — stage layout, toilets, bars, food, water, medical, entrance and box office" draggable="false" />
+    <div class="map-controls">
+      <button id="mapZoomIn" class="map-ctrl-btn" aria-label="Zoom in">+</button>
+      <button id="mapZoomOut" class="map-ctrl-btn" aria-label="Zoom out">−</button>
+      <button id="mapReset" class="map-ctrl-btn map-ctrl-reset" aria-label="Reset view">Reset</button>
+    </div>
+  </div>
+  <p class="map-hint">Pinch or double-tap to zoom · drag to pan</p>
+  <p class="water-note">pls drink more water.<br>love you :)</p>
+</main>
+
+<nav class="tabbar" id="tabbar">
+  <button class="tab is-active" data-tab="now">
+    <span class="tab-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+    </span>Now
+  </button>
+  <button class="tab" data-tab="schedule">
+    <span class="tab-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+    </span>Schedule
+  </button>
+  <button class="tab" data-tab="lineup">
+    <span class="tab-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    </span>My Lineup
+  </button>
+  <button class="tab" data-tab="map">
+    <span class="tab-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+    </span>Map
+  </button>
+</nav>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

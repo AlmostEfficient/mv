@@ -1,0 +1,13 @@
+# Maiden Voyage Festival 2026
+
+> A mobile festival schedule, personal itinerary, and site map for Maiden Voyage Festival on 8 August 2026 at Burgess Park, London.
+
+## Use this site
+
+- [Festival guide](https://mv.raza.lol/index.md): the personal plan and important timing caveat
+- [Schedule skill](https://mv.raza.lol/.well-known/agent-skills/maiden-voyage-schedule/SKILL.md): how to answer questions using the timetable
+- [Sitemap](https://mv.raza.lol/sitemap.xml): canonical public pages
+
+Request the homepage with `Accept: text/markdown` for a concise machine-readable version. In browsers with WebMCP support, use `search_festival_schedule` to find sets or `get_personal_festival_plan` to retrieve the built-in itinerary.
+
+UNFOLD times are fan predictions, not officially confirmed running times.
