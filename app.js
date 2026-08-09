@@ -17,6 +17,13 @@ function fmtClock(d) {
   return d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: true }).toLowerCase();
 }
 
+function fmtTime(hhmm) {
+  const [hour, minute] = hhmm.split(":").map(Number);
+  const suffix = hour >= 12 ? "pm" : "am";
+  const displayHour = hour % 12 || 12;
+  return minute === 0 ? `${displayHour} ${suffix}` : `${displayHour}:${String(minute).padStart(2, "0")} ${suffix}`;
+}
+
 function fmtCountdown(mins) {
   if (mins <= 0) return "now";
   if (mins < 60) return `${mins}m`;
@@ -163,7 +170,7 @@ function renderNow(animate) {
     const hours = Math.floor((diffMin % 1440) / 60);
     banner.innerHTML = `<div class="day-banner">
       <div class="big">${days}d ${hours}h to go</div>
-      <div class="sub">Doors open 12:00, Sat 08 Aug at Burgess Park.</div>
+      <div class="sub">Doors open ${fmtTime("12:00")}, Sat 08 Aug at Burgess Park.</div>
     </div>`;
     cardsEl.innerHTML = "";
     return;
@@ -184,7 +191,7 @@ function renderNow(animate) {
     const diff = DOORS_OPEN - nm;
     banner.innerHTML = `<div class="day-banner">
       <div class="big">Doors open in ${fmtCountdown(diff)}</div>
-      <div class="sub">First sets kick off at 12:00 across all four stages.</div>
+      <div class="sub">First sets kick off at ${fmtTime("12:00")} across all four stages.</div>
     </div>`;
   } else if (nm > DAY_END) {
     banner.innerHTML = `<div class="day-banner">
@@ -214,7 +221,7 @@ function renderStageCard(stage, nm, animate, index) {
     const starred = isFav(key) ? "is-starred" : "";
 
     const nextLine = next
-      ? `<div class="next-line"><span class="next-label">Next</span> ${next.artist}${next.predicted ? " ?" : ""} <span class="next-time">${next.start} · in ${fmtCountdown(toMinutes(next.start) - nm)}</span></div>`
+      ? `<div class="next-line"><span class="next-label">Next</span> ${next.artist}${next.predicted ? " ?" : ""} <span class="next-time">${fmtTime(next.start)} · in ${fmtCountdown(toMinutes(next.start) - nm)}</span></div>`
       : `<div class="next-line next-label">Last set today</div>`;
 
     const body = `
@@ -223,7 +230,7 @@ function renderStageCard(stage, nm, animate, index) {
         <span class="now-artist-name">${current.artist}</span>
         ${tagsHtml(current)}
       </div>
-      <div class="now-time">${current.start} – ${current.end}</div>
+      <div class="now-time">${fmtTime(current.start)} – ${fmtTime(current.end)}</div>
       <div class="progress-track"><div class="progress-fill" style="width:${pct}%;background:${accent}"></div></div>
       ${nextLine}
     `;
@@ -239,7 +246,7 @@ function renderStageCard(stage, nm, animate, index) {
         <span class="now-artist-name">${next.artist}</span>
         ${tagsHtml(next)}
       </div>
-      <div class="now-time">Starts ${next.start}</div>
+      <div class="now-time">Starts ${fmtTime(next.start)}</div>
       <div class="progress-track"><div class="progress-fill" style="width:0%;background:${accent}"></div></div>
       <div class="next-line next-label">Starts in ${fmtCountdown(toMinutes(next.start) - nm)}</div>
     `;
@@ -313,7 +320,7 @@ function renderSchedule(scrollToNow, animate) {
 
   entries.forEach((e, i) => {
     if (scheduleFilter === "all" && e.start !== lastTime) {
-      html += `<div class="time-divider">${e.start}</div>`;
+      html += `<div class="time-divider">${fmtTime(e.start)}</div>`;
       lastTime = e.start;
     }
     const startM = toMinutes(e.start);
@@ -326,7 +333,7 @@ function renderSchedule(scrollToNow, animate) {
 
     html += `<div class="set-row ${isPast ? "is-past" : ""} ${isCurrent ? "is-current" : ""}${rise.cls}" data-key="${e.key}" id="row-${e.key.replace(/[^a-z0-9]/gi, "")}"${rise.style}>
       <div class="set-stage-bar" style="background:${e.color}"></div>
-      <div class="set-time">${e.start}<br>${e.end}</div>
+      <div class="set-time">${fmtTime(e.start)}<br>${fmtTime(e.end)}</div>
       <div class="set-main">
         <div class="set-artist">${e.artist}${tagsHtml(e)}${isCurrent ? `<span class="now-chip">LIVE</span>` : ""}</div>
         <div class="set-stage-label">${e.stageLabel} · ${e.stageName}</div>
@@ -437,7 +444,7 @@ function renderLineup(animate) {
         <div class="set-stage-bar" style="background:${e.color}"></div>
         <div class="set-main">
           <div class="set-artist">${e.artist}${tagsHtml(e)}</div>
-          <div class="set-stage-label">${e.stageLabel} · ${displayStart} – ${displayEnd}</div>
+          <div class="set-stage-label">${e.stageLabel} · ${fmtTime(displayStart)} – ${fmtTime(displayEnd)}</div>
           ${planNote}
           ${priorityRow}
         </div>

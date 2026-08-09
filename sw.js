@@ -1,4 +1,4 @@
-const CACHE = "mv2026-v7";
+const CACHE = "mv2026-v8";
 
 const ASSETS = [
   "./",
