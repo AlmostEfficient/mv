@@ -24,6 +24,12 @@ function fmtTime(hhmm) {
   return minute === 0 ? `${displayHour} ${suffix}` : `${displayHour}:${String(minute).padStart(2, "0")} ${suffix}`;
 }
 
+function minutesToTime(minutes) {
+  const hour = Math.floor(minutes / 60);
+  const minute = minutes % 60;
+  return `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`;
+}
+
 function fmtCountdown(mins) {
   if (mins <= 0) return "now";
   if (mins < 60) return `${mins}m`;
@@ -49,6 +55,16 @@ function eventDay(d) {
 
 const DOORS_OPEN = Math.min(...STAGES.flatMap((s) => s.sets.map((x) => toMinutes(x.start))));
 const DAY_END = Math.max(...STAGES.flatMap((s) => s.sets.map((x) => toMinutes(x.end))));
+const REPLAY_LOOP_MS = (DAY_END - DOORS_OPEN) * 60 * 1000;
+
+function isReplayMode(d) {
+  return eventDay(d) === "after";
+}
+
+function replayMinutes(d) {
+  const progress = (d.getTime() % REPLAY_LOOP_MS) / REPLAY_LOOP_MS;
+  return DOORS_OPEN + Math.floor(progress * (DAY_END - DOORS_OPEN));
+}
 
 /* ---------------------------------------------------------
    Data helpers
@@ -160,6 +176,7 @@ function setPriority(key, level) {
 function renderNow(animate) {
   const now = new Date();
   const phase = eventDay(now);
+  const replay = isReplayMode(now);
   const banner = document.getElementById("nowStatusBanner");
   const cardsEl = document.getElementById("nowCards");
 
@@ -176,24 +193,15 @@ function renderNow(animate) {
     return;
   }
 
-  if (phase === "after") {
-    banner.innerHTML = `<div class="day-banner">
-      <div class="big">That's a wrap</div>
-      <div class="sub">Maiden Voyage 2026 has been and gone. Thanks for being there — the full schedule's still here if you want to relive it.</div>
-    </div>`;
-    cardsEl.innerHTML = "";
-    return;
-  }
+  const nm = replay ? replayMinutes(now) : nowMinutes(now);
 
-  const nm = nowMinutes(now);
-
-  if (nm < DOORS_OPEN) {
+  if (!replay && nm < DOORS_OPEN) {
     const diff = DOORS_OPEN - nm;
     banner.innerHTML = `<div class="day-banner">
       <div class="big">Doors open in ${fmtCountdown(diff)}</div>
       <div class="sub">First sets kick off at ${fmtTime("12:00")} across all four stages.</div>
     </div>`;
-  } else if (nm > DAY_END) {
+  } else if (!replay && nm > DAY_END) {
     banner.innerHTML = `<div class="day-banner">
       <div class="big">That's a wrap for today</div>
       <div class="sub">Thanks for coming. Safe home.</div>
@@ -299,8 +307,10 @@ function renderStageFilter() {
 
 function renderSchedule(scrollToNow, animate) {
   renderStageFilter();
-  const nm = nowMinutes(new Date());
-  const today = eventDay(new Date()) === "today";
+  const now = new Date();
+  const replay = isReplayMode(now);
+  const nm = replay ? replayMinutes(now) : nowMinutes(now);
+  const live = eventDay(now) === "today" || replay;
   const viewEl = document.getElementById("view-schedule");
   const prevScroll = viewEl.scrollTop;
 
@@ -325,8 +335,8 @@ function renderSchedule(scrollToNow, animate) {
     }
     const startM = toMinutes(e.start);
     const endM = toMinutes(e.end);
-    const isPast = today && nm >= endM;
-    const isCurrent = today && nm >= startM && nm < endM;
+    const isPast = live && nm >= endM;
+    const isCurrent = live && nm >= startM && nm < endM;
     if (isCurrent && !currentRowKey) currentRowKey = e.key;
     const starred = isFav(e.key);
     const rise = riseAttrs(animate, i, 25);
@@ -507,7 +517,11 @@ function loadMapImage() {
 --------------------------------------------------------- */
 
 function tickClock() {
-  document.getElementById("clock").textContent = fmtClock(new Date());
+  const now = new Date();
+  const clock = document.getElementById("clock");
+  const replay = isReplayMode(now);
+  clock.classList.toggle("is-replay", replay);
+  clock.textContent = replay ? `Replay · ${fmtTime(minutesToTime(replayMinutes(now)))}` : fmtClock(now);
 }
 
 const HEADER_VISIBLE_MS = 10000;
@@ -538,10 +552,8 @@ function init() {
   renderSchedule(false, false);
   renderLineup(false);
 
-  setInterval(() => {
-    tickClock();
-    renderVisible();
-  }, 20000);
+  setInterval(tickClock, 1000);
+  setInterval(renderVisible, 20000);
 
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {

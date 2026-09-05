@@ -123,6 +123,10 @@ button:active {
   letter-spacing: 0.02em;
 }
 
+.clock.is-replay {
+  font-size: 14px;
+}
+
 /* ---------- Views ---------- */
 
 .view {
